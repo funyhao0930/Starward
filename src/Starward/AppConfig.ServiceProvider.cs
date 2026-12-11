@@ -13,6 +13,7 @@ using Starward.Core.GameNotice;
 using Starward.Core.GameRecord;
 using Starward.Core.Games;
 using Starward.Core.Games.Gryphline;
+using Starward.Core.Games.HappyElements;
 using Starward.Core.Games.HoYo;
 using Starward.Core.Games.Hotta;
 using Starward.Core.Games.Kuro;
@@ -39,6 +40,7 @@ using Starward.Features.SelfQuery;
 using Starward.Features.Update;
 using Starward.Providers;
 using Starward.Providers.Gryphline;
+using Starward.Providers.HappyElements;
 using Starward.Providers.HoYo;
 using Starward.Providers.Hotta;
 using Starward.Providers.Kuro;
@@ -104,6 +106,11 @@ public static partial class AppConfig
             AddSimpleGameProvider(sc, ManjuuGameMapping.ProviderId, ManjuuGameMapping.GetDescriptors, (catalog, settings) => new ManjuuGameLaunchProvider(catalog, settings));
             sc.AddSingleton<IGameDiscoveryProvider, ManjuuDiscoveryProvider>();
 
+            // 白银之城：游戏要官方启动器发的一次性 -Key，只能打开官方启动器，再按 Shipping 进程名追踪
+            AddSimpleGameProvider(sc, HappyElementsGameMapping.ProviderId, HappyElementsGameMapping.GetDescriptors,
+                (catalog, settings) => new HappyElementsGameLaunchProvider(catalog, settings, HappyElementsDiscoveryProvider.GetLauncherExecutablePath));
+            sc.AddSingleton<IGameDiscoveryProvider, HappyElementsDiscoveryProvider>();
+
             // 在线背景图。各家官方启动器的接口形状差别很大，
             // 由各自的 Provider 换成统一的 GameBackground。
             sc.AddSingleton<BackgroundProviderRegistry>();
@@ -115,6 +122,7 @@ public static partial class AppConfig
             sc.AddSingleton<HottaLauncherClient>();
             sc.AddSingleton<IGameBackgroundProvider, HottaBackgroundProvider>();
             sc.AddSingleton<IGameBackgroundProvider, ManjuuBackgroundProvider>();
+            sc.AddSingleton<IGameBackgroundProvider, HappyElementsBackgroundProvider>();
 
             // 启动页的横幅与资讯。各家接口的形状同样差别很大，
             // 由各自的 Provider 换成统一的 GameContent。
@@ -123,6 +131,7 @@ public static partial class AppConfig
             sc.AddSingleton<IGameLauncherContentProvider, KuroLauncherContentProvider>();
             sc.AddSingleton<IGameLauncherContentProvider, GryphlineLauncherContentProvider>();
             sc.AddSingleton<IGameLauncherContentProvider, HottaLauncherContentProvider>();
+            sc.AddSingleton<IGameLauncherContentProvider, HappyElementsLauncherContentProvider>();
 
             // 米哈游以外的游戏内公告，米哈游那边是官方网页，另有一套。
             // 异环没有：游戏内的公告由游戏服务器下发，找不到公开的数据来源，所以不放公告按钮
@@ -179,6 +188,11 @@ public static partial class AppConfig
             sc.AddSingleton<IGameSettingProvider>(sp => new UnrealGameSettingProvider(
                 HottaGameMapping.ProviderId,
                 HottaGameMapping.GetGameUserSettingsPath,
+                sp.GetRequiredService<ILogger<UnrealGameSettingProvider>>()));
+            // 白银之城的 Saved 在游戏目录里，跟着游戏目录走
+            sc.AddSingleton<IGameSettingProvider>(sp => new UnrealGameSettingProvider(
+                HappyElementsGameMapping.ProviderId,
+                key => key == HappyElementsGameMapping.SilverPalaceGlobal ? HappyElementsGameMapping.GetGameUserSettingsPath(GameLauncherService.GetGameInstallPath(key)) : null,
                 sp.GetRequiredService<ILogger<UnrealGameSettingProvider>>()));
             sc.AddSingleton<IGameSettingProvider>(sp => new UnityGameSettingProvider(
                 GryphlineGameMapping.ProviderId,

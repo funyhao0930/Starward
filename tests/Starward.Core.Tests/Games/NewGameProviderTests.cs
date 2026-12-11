@@ -1,5 +1,6 @@
 using Starward.Core.Games;
 using Starward.Core.Games.Gryphline;
+using Starward.Core.Games.HappyElements;
 using Starward.Core.Games.HoYo;
 using Starward.Core.Games.Hotta;
 using Starward.Core.Games.Kuro;
@@ -42,6 +43,12 @@ public class NewGameProviderTests
             "AzurPromilia",
             ManjuuGameMapping.Capabilities
         },
+        {
+            HappyElementsGameMapping.SilverPalaceGlobal,
+            "SilverPalaceClient.exe",
+            "SilverPalaceClient-Win64-Shipping",
+            HappyElementsGameMapping.Capabilities
+        },
     };
 
 
@@ -51,6 +58,7 @@ public class NewGameProviderTests
         .. HottaGameMapping.GetDescriptors(),
         .. GryphlineGameMapping.GetDescriptors(),
         .. ManjuuGameMapping.GetDescriptors(),
+        .. HappyElementsGameMapping.GetDescriptors(),
     ];
 
 
@@ -109,6 +117,7 @@ public class NewGameProviderTests
     /// <para/>
     /// 蓝色星原例外：它也有抽卡，但还没找到能用的记录来源，
     /// 声明了只会在导航里多一个「尚未支持」的占位页，因此暂不声明。
+    /// 白银之城同理，公测前还没有可以查的地方。
     /// </summary>
     [Theory]
     [MemberData(nameof(Games))]
@@ -117,13 +126,16 @@ public class NewGameProviderTests
         _ = exe;
         _ = processName;
         _ = capabilities;
-        bool expected = key.ProviderId != ManjuuGameMapping.ProviderId;
+        bool expected = key.ProviderId != ManjuuGameMapping.ProviderId && key.ProviderId != HappyElementsGameMapping.ProviderId;
         Assert.Equal(expected, AllDescriptors().First(x => x.Key == key).HasCapability(GameCapability.Gacha));
     }
 
 
     /// <summary>
-    /// 最小可用的能力组合
+    /// 最小可用的能力组合。
+    /// <para/>
+    /// 白银之城暂时没有截图：2026-12-14 才公测，截图目录要等实际跑过才知道，不先猜一个空目录。
+    /// 确认之后补上截图能力，并把这里的例外拿掉。
     /// </summary>
     [Theory]
     [MemberData(nameof(Games))]
@@ -133,10 +145,12 @@ public class NewGameProviderTests
         _ = processName;
         _ = capabilities;
         GameDescriptor descriptor = AllDescriptors().First(x => x.Key == key);
-        Assert.True(descriptor.HasCapability(GameCapability.Launch
-                                           | GameCapability.Discovery
-                                           | GameCapability.Screenshot
-                                           | GameCapability.PlayTime));
+        GameCapability required = GameCapability.Launch | GameCapability.Discovery | GameCapability.PlayTime;
+        if (key != HappyElementsGameMapping.SilverPalaceGlobal)
+        {
+            required |= GameCapability.Screenshot;
+        }
+        Assert.True(descriptor.HasCapability(required));
     }
 
 

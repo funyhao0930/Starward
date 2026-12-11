@@ -682,6 +682,15 @@ namespace Starward.Core.Localization {
         }
         
         /// <summary>
+        ///   查找类似 Silver Palace 的本地化字符串。
+        /// </summary>
+        public static string Game_SilverPalace {
+            get {
+                return ResourceManager.GetString("Game_SilverPalace", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 Arknights: Endfield 的本地化字符串。
         /// </summary>
         public static string Game_Endfield {

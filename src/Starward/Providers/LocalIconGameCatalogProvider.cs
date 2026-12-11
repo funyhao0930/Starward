@@ -65,7 +65,12 @@ internal class LocalIconGameCatalogProvider : IGameCatalogProvider
         {
             return descriptor;
         }
-        return TryGetLocalIconUri(descriptor) is string uri ? descriptor with { IconUri = uri } : descriptor;
+        if (TryGetLocalIconUri(descriptor) is string uri)
+        {
+            return descriptor with { IconUri = uri };
+        }
+        // 游戏还没装好（可执行文件不在）时先用内置的备用图标，免得图标栏空一格
+        return string.IsNullOrWhiteSpace(descriptor.FallbackIconUri) ? descriptor : descriptor with { IconUri = descriptor.FallbackIconUri };
     }
 
 

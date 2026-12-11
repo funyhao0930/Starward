@@ -394,4 +394,7 @@
   <data name="Game_AzurPromilia" xml:space="preserve">
     <value>Azur Promilia</value>
   </data>
+  <data name="Game_SilverPalace" xml:space="preserve">
+    <value>Silver Palace</value>
+  </data>
 </root>

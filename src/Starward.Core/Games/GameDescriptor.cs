@@ -31,6 +31,13 @@ public sealed record GameDescriptor
 
 
     /// <summary>
+    /// 没有 <see cref="IconUri"/>、也还抽不到游戏可执行文件的图标时（例如官方启动器还在下载）改用的图标。
+    /// 抽得到之后以可执行文件的为准。
+    /// </summary>
+    public string? FallbackIconUri { get; init; }
+
+
+    /// <summary>
     /// 渠道图标，可以是 ms-appx:/// 或 http(s):// 链接
     /// </summary>
     public string? ChannelIconUri { get; init; }

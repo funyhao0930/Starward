@@ -382,4 +382,7 @@
   <data name="Game_AzurPromilia" xml:space="preserve">
     <value>蓝色星原：旅谣</value>
   </data>
+  <data name="Game_SilverPalace" xml:space="preserve">
+    <value>白银之城</value>
+  </data>
 </root>
