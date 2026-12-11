@@ -175,6 +175,14 @@ internal static partial class ExecutableIconExtractor
             return null;
         }
 
+        // Windows 的 ICO 解码器只认内嵌 32 位 RGBA 的 PNG。白银之城的 exe 只有一张 24 位 RGB 的 256×256 PNG，
+        // 包成 .ico 后整个文件都解不开，图标栏就空一格。遇到这种就直接存最大的那张 PNG：
+        // 图像解码器按内容认格式，文件名仍是 .ico 也能显示。
+        if (images.Any(x => IsPng(x.Data) && !IsRgbaPng(x.Data)))
+        {
+            return images.Where(x => IsPng(x.Data)).MaxBy(x => x.Data.Length).Data;
+        }
+
         int total = groupHeaderSize + (images.Count * fileEntrySize) + images.Sum(x => x.Data.Length);
         var ico = new byte[total];
         var output = ico.AsSpan();
@@ -197,5 +205,17 @@ internal static partial class ExecutableIconExtractor
         }
         return ico;
     }
+
+
+    private static bool IsPng(byte[] data) => data.Length > 26 && data.AsSpan(0, 8).SequenceEqual(PngSignature);
+
+
+    /// <summary>
+    /// IHDR 的颜色类型 6 是 RGBA（位深 8 或 16）
+    /// </summary>
+    private static bool IsRgbaPng(byte[] data) => IsPng(data) && data[25] == 6;
+
+
+    private static ReadOnlySpan<byte> PngSignature => [0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A];
 
 }
