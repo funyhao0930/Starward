@@ -117,7 +117,7 @@ public class NewGameProviderTests
     /// <para/>
     /// 蓝色星原例外：它也有抽卡，但还没找到能用的记录来源，
     /// 声明了只会在导航里多一个「尚未支持」的占位页，因此暂不声明。
-    /// 白银之城同理，公测前还没有可以查的地方。
+    /// 白银之城的破幕记录网址带一次性 ticket，游戏打开页面时就用掉了，拿不到能用的授权。
     /// </summary>
     [Theory]
     [MemberData(nameof(Games))]
@@ -132,10 +132,7 @@ public class NewGameProviderTests
 
 
     /// <summary>
-    /// 最小可用的能力组合。
-    /// <para/>
-    /// 白银之城暂时没有截图：2026-12-14 才公测，截图目录要等实际跑过才知道，不先猜一个空目录。
-    /// 确认之后补上截图能力，并把这里的例外拿掉。
+    /// 最小可用的能力组合
     /// </summary>
     [Theory]
     [MemberData(nameof(Games))]
@@ -145,11 +142,7 @@ public class NewGameProviderTests
         _ = processName;
         _ = capabilities;
         GameDescriptor descriptor = AllDescriptors().First(x => x.Key == key);
-        GameCapability required = GameCapability.Launch | GameCapability.Discovery | GameCapability.PlayTime;
-        if (key != HappyElementsGameMapping.SilverPalaceGlobal)
-        {
-            required |= GameCapability.Screenshot;
-        }
+        GameCapability required = GameCapability.Launch | GameCapability.Discovery | GameCapability.PlayTime | GameCapability.Screenshot;
         Assert.True(descriptor.HasCapability(required));
     }
 
@@ -498,7 +491,7 @@ public class NewGameProviderTests
         string relative = Assert.Single(wuwa.ScreenshotPaths);
         Assert.False(Path.IsPathFullyQualified(relative));
 
-        foreach (GameDescriptor descriptor in new[] { HottaGameMapping.GetDescriptors()[0], GryphlineGameMapping.GetDescriptors()[0] })
+        foreach (GameDescriptor descriptor in new[] { HottaGameMapping.GetDescriptors()[0], GryphlineGameMapping.GetDescriptors()[0], HappyElementsGameMapping.GetDescriptors()[0] })
         {
             string absolute = Assert.Single(descriptor.ScreenshotPaths);
             Assert.True(Path.IsPathFullyQualified(absolute));

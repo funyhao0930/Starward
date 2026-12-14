@@ -174,15 +174,24 @@ public static class HappyElementsGameMapping
     /// <summary>
     /// 本供应商支持的功能。没有实现下载器，因此不包含 Install、Update、Repair。
     /// <para/>
-    /// 截图还没有：游戏 2026-12-14 才公测，还没见过游戏存下的截图，不先猜一个空目录。
-    /// 抽卡也一样还没找到记录来源，声明了只会多一个「尚未支持」的占位页。
+    /// 没有抽卡：破幕记录是游戏内嵌网页，网址里的 ticket 是一次性的，游戏自己打开页面时就用掉了，
+    /// 换来的 Bearer token 只在网页内存里，不落盘（2026-12-15 实测），Starward 拿不到能用的授权。
     /// </summary>
     public const GameCapability Capabilities = GameCapability.Launch
                                              | GameCapability.Discovery
                                              | GameCapability.VersionCheck
                                              | GameCapability.PlayTime
                                              | GameCapability.Announcement
-                                             | GameCapability.GameSetting;
+                                             | GameCapability.GameSetting
+                                             | GameCapability.Screenshot;
+
+
+    /// <summary>
+    /// 游戏拍照模式存图的目录：{用户}\Pictures\Silver Palace\Photo，
+    /// 文件名是 Photo_yyyyMMdd_HHmmss.png，时间是 UTC（2026-12-15 实测）。
+    /// </summary>
+    public static string ScreenshotFolder { get; } =
+        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyPictures), "Silver Palace", "Photo");
 
 
     /// <summary>
@@ -218,6 +227,7 @@ public static class HappyElementsGameMapping
                 ProcessName = "SilverPalaceClient-Win64-Shipping.exe",
                 // 要先在官方启动器里按开始游戏，启动器可能还要先校验资源，游戏进程会晚很久才出现
                 ProcessStartTimeout = TimeSpan.FromMinutes(10),
+                ScreenshotPaths = [ScreenshotFolder],
                 Capabilities = Capabilities,
             },
         }.AsReadOnly();
