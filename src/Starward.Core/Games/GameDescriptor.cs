@@ -129,6 +129,16 @@ public sealed record GameDescriptor
 
 
     /// <summary>
+    /// 官方启动器的进程名（不带 .exe），没有官方启动器这一层时为 null。
+    /// <para/>
+    /// 要先在官方启动器里按开始游戏的游戏，玩家可能在启动器里停很久（更新、校验资源），
+    /// 等待游戏进程时只要它还开着就继续等，不受 <see cref="ProcessStartTimeout"/> 限制。
+    /// 不能看 Starward 启动的那个进程：它往往只是转一手就退出的引导程序。
+    /// </summary>
+    public string? LauncherProcessName { get; init; }
+
+
+    /// <summary>
     /// 支持的功能
     /// </summary>
     public GameCapability Capabilities { get; init; }

@@ -51,6 +51,13 @@ public static class HappyElementsGameMapping
 
 
     /// <summary>
+    /// 真正的启动器进程（不带 .exe）。<see cref="LauncherExecutableName"/> 只是引导程序，
+    /// 它拉起启动器根目录下版本目录（如 1.2.8.2345）里的 SilverPalaceLauncherGlobal.exe
+    /// </summary>
+    public const string LauncherProcessNameWithoutExtension = "SilverPalaceLauncherGlobal";
+
+
+    /// <summary>
     /// 官方启动器的数据目录名，位于 %APPDATA% 下（不在启动器根目录里）
     /// </summary>
     public const string LauncherDataFolderName = "SilverPalaceLauncherGlobal";
@@ -227,6 +234,9 @@ public static class HappyElementsGameMapping
                 ProcessName = "SilverPalaceClient-Win64-Shipping.exe",
                 // 要先在官方启动器里按开始游戏，启动器可能还要先校验资源，游戏进程会晚很久才出现
                 ProcessStartTimeout = TimeSpan.FromMinutes(10),
+                // Launcher.exe 只是引导程序，真正的启动器是版本目录里的 SilverPalaceLauncherGlobal.exe，
+                // 它开着就表示玩家还在启动器里（2026-12-19 在启动器里超过 10 分钟，游玩时间整段没记到）
+                LauncherProcessName = LauncherProcessNameWithoutExtension,
                 ScreenshotPaths = [ScreenshotFolder],
                 Capabilities = Capabilities,
             },

@@ -101,6 +101,19 @@ public class HappyElementsGameTests
         """;
 
 
+    /// <summary>
+    /// 记录游玩时间时，官方启动器开着就继续等游戏进程。
+    /// 要盯的是真正的启动器，不是开始菜单捷径指向的引导程序 Launcher.exe。
+    /// </summary>
+    [Fact]
+    public void Descriptor_WaitsWhileTheRealLauncherIsOpen()
+    {
+        GameDescriptor descriptor = HappyElementsGameMapping.GetDescriptors()[0];
+        Assert.Equal("SilverPalaceLauncherGlobal", descriptor.LauncherProcessName);
+        Assert.NotEqual(Path.GetFileNameWithoutExtension(HappyElementsGameMapping.LauncherExecutableName), descriptor.LauncherProcessName);
+    }
+
+
     [Fact]
     public void ParseVersion_ReadsTheGamePackageVersionFile()
     {
