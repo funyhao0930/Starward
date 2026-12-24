@@ -160,7 +160,7 @@
     <value>Promedio</value>
   </data>
   <data name="GachaStatsCard_Stats" xml:space="preserve">
-    <value>Stats</value>
+    <value>Estadísticas</value>
   </data>
   <data name="SelectDirectoryPage_NiceToMeetYou" xml:space="preserve">
     <value>Encantado de conocerte ~</value>
@@ -320,7 +320,7 @@ cerrar el programa durante la descompresión causará corrupciones en los archiv
     <value>Sincronizar desde Miyoushe (Experimental)</value>
   </data>
   <data name="GachaLogPage_SyncFromMiyousheAll" xml:space="preserve">
-    <value>Sync All from Miyoushe (Experimental)</value>
+    <value>Sincronizar todo desde Miyoushe (Experimental)</value>
   </data>
   <data name="GachaLogPage_InputURL" xml:space="preserve">
     <value>Ingresar URL</value>
@@ -495,7 +495,7 @@ cerrar el programa durante la descompresión causará corrupciones en los archiv
     <value>Sincronización vertical</value>
   </data>
   <data name="GameSettingPage_AntiAliasing" xml:space="preserve">
-    <value>Anti-Aliasing</value>
+    <value>Suavizado de bordes</value>
   </data>
   <data name="GameSettingPage_ShadowQuality" xml:space="preserve">
     <value>Calidad de las sombras</value>
@@ -2011,7 +2011,7 @@ Puede enviar los datos exportados al siguiente repositorio:</value>
     <value>Misiones diarias</value>
   </data>
   <data name="DailyNoteButton_ZZZ_EngagementToday" xml:space="preserve">
-    <value>Actividad hoy</value>
+    <value>Actividad de hoy</value>
   </data>
   <data name="DailyNoteButton_ZZZ_ScratchCardMania" xml:space="preserve">
     <value>Mania de tarjetas de rascar</value>
@@ -2185,7 +2185,7 @@ Puede enviar los datos exportados al siguiente repositorio:</value>
     <value>Polícromos reclamados</value>
   </data>
   <data name="DailyNoteButton_0DaySRemaining" xml:space="preserve">
-    <value>{0, plural, one {{0} día restante} other {{0} días restantes}}</value>
+    <value>{0} día(s) restante(s)</value>
   </data>
   <data name="InstallGameDialog_MappedNetworkDrivesAreNotSupportedPleaseUseANetworkSharePathStartingWithDoubleBackslashes" xml:space="preserve">
     <value>No se admiten unidades de red asignadas. Utilice una ruta de recurso compartido de red que comience con doble barra invertida (\\).</value>
@@ -2661,13 +2661,13 @@ Puede enviar los datos exportados al siguiente repositorio:</value>
     <value>Eliminar archivos duplicados</value>
   </data>
   <data name="BackgroundViewPage_0DuplicateFileSHasBeenDeleted" xml:space="preserve">
-    <value>{0, plural, one {Se ha eliminado {0} archivo duplicado.} other {Se han eliminado {0} archivos duplicados.}}</value>
+    <value>Se ha(n) eliminado {0} archivo(s) duplicado(s).</value>
   </data>
   <data name="Common_All" xml:space="preserve">
     <value>Todo</value>
   </data>
   <data name="Common_Video" xml:space="preserve">
-    <value>Video</value>
+    <value>Vídeo</value>
   </data>
   <data name="Common_Time" xml:space="preserve">
     <value>Tiempo</value>
@@ -2775,7 +2775,7 @@ Puede enviar los datos exportados al siguiente repositorio:</value>
     <value>Limpiar archivos de fondo del launcher</value>
   </data>
   <data name="DailyNoteButton_StarRail_AccumulatedPoints" xml:space="preserve">
-    <value>Puntos acumulados</value>
+    <value>Puntos periódicos</value>
   </data>
   <data name="DeadlyAssaultPage_TrialMode" xml:space="preserve">
     <value>Modo de prueba</value>
@@ -2911,5 +2911,14 @@ Puede enviar los datos exportados al siguiente repositorio:</value>
   </data>
   <data name="GryphlineLoginWindow_Hint" xml:space="preserve">
     <value>Inicia sesión en la página oficial de abajo; la ventana se cerrará sola al terminar. La contraseña solo se introduce en la página oficial; Starward guarda únicamente el token de sesión, cifrado para este usuario de Windows.</value>
+  </data>
+  <data name="InstallGameDialog_FailedToAcquireDownloadResources" xml:space="preserve">
+    <value>Fallo al descargar los datos</value>
+  </data>
+  <data name="InstallGameDialog_GameResourcesDoNotExist" xml:space="preserve">
+    <value>No existen los recursos del juego</value>
+  </data>
+  <data name="PlayTimeStatsDialog_Total" xml:space="preserve">
+    <value>Total</value>
   </data>
 </root>

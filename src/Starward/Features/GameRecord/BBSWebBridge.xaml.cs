@@ -212,11 +212,12 @@ public sealed partial class BBSWebBridge : UserControl
         }
         foreach (var item in cookies)
         {
-            var kv = item.Split('=');
-            if (kv.Length == 2)
+            // 值里也可能有等号，只按第一个切开
+            int index = item.IndexOf('=');
+            if (index > 0)
             {
-                var key = kv[0].Trim();
-                var value = kv[1].Trim();
+                var key = item[..index].Trim();
+                var value = item[(index + 1)..].Trim();
                 if (!string.IsNullOrWhiteSpace(key) && !string.IsNullOrWhiteSpace(value))
                 {
                     cookieDic[key] = value;

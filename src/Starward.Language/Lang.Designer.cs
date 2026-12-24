@@ -899,7 +899,7 @@ namespace Starward.Language {
         }
         
         /// <summary>
-        ///   查找类似 Accumulated Points 的本地化字符串。
+        ///   查找类似 Periodic Points 的本地化字符串。
         /// </summary>
         public static string DailyNoteButton_StarRail_AccumulatedPoints {
             get {
@@ -1052,7 +1052,7 @@ namespace Starward.Language {
         }
         
         /// <summary>
-        ///   查找类似 Engagement Today 的本地化字符串。
+        ///   查找类似 Daily Activity 的本地化字符串。
         /// </summary>
         public static string DailyNoteButton_ZZZ_EngagementToday {
             get {
@@ -4960,6 +4960,24 @@ namespace Starward.Language {
         public static string InstallGameDialog_DesktopShortcut {
             get {
                 return ResourceManager.GetString("InstallGameDialog_DesktopShortcut", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Failed to acquire download resources 的本地化字符串。
+        /// </summary>
+        public static string InstallGameDialog_FailedToAcquireDownloadResources {
+            get {
+                return ResourceManager.GetString("InstallGameDialog_FailedToAcquireDownloadResources", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Game resources do not exist 的本地化字符串。
+        /// </summary>
+        public static string InstallGameDialog_GameResourcesDoNotExist {
+            get {
+                return ResourceManager.GetString("InstallGameDialog_GameResourcesDoNotExist", resourceCulture);
             }
         }
         

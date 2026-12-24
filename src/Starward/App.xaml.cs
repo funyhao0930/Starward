@@ -5,6 +5,7 @@ using Microsoft.Windows.AppLifecycle;
 using Starward.Core;
 using Starward.Core.Games;
 using Starward.Core.HoYoPlay;
+using Starward.Features.Database;
 using Starward.Features.GameLauncher;
 using Starward.Features.GamepadControl;
 using Starward.Features.UrlProtocol;
@@ -157,6 +158,10 @@ public partial class App : Application
 
     public void EnsureMainWindow()
     {
+        if (_exiting)
+        {
+            return;
+        }
         m_MainWindow ??= new MainWindow();
         m_MainWindow.Activate();
         m_MainWindow.Show();
@@ -191,11 +196,35 @@ public partial class App : Application
 
 
 
-    public new void Exit()
+    private bool _exiting;
+
+
+    /// <summary>
+    /// 退出应用。从主窗口还是系统托盘退出都走这里，才都会自动备份数据库。
+    /// </summary>
+    /// <param name="skipBackup">即将重启到新的进程，跳过备份立即退出</param>
+    public async void Exit(bool skipBackup = false)
     {
-        GamepadController.RestoreGamepadGuideButtonForGameBar();
-        m_MainWindow?.Close();
-        m_SystemTrayWindow?.Close();
+        if (_exiting)
+        {
+            return;
+        }
+        _exiting = true;
+        try
+        {
+            GamepadController.RestoreGamepadGuideButtonForGameBar();
+            m_MainWindow?.Close();
+            if (!skipBackup)
+            {
+                // 托盘窗口要留到备份完再关：最后一个窗口关闭后消息循环就结束了，备份会被中途切断
+                m_SystemTrayWindow?.RemoveTrayIcon();
+                // 备份期间再次打开 Starward 时，让新的进程自己启动，不要转到这个正在退出的进程
+                AppInstance.GetCurrent().UnregisterKey();
+                await Task.WhenAny(Task.Run(DatabaseService.AutoBackupToAppData), Task.Delay(TimeSpan.FromSeconds(30)));
+            }
+            m_SystemTrayWindow?.Close();
+        }
+        catch { }
         Application.Current.Exit();
     }
 

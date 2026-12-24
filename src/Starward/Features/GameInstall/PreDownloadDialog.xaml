@@ -92,6 +92,16 @@
 
 
 
+            <!--  错误信息  -->
+            <TextBlock Margin="1,8,1,0"
+                       FontSize="12"
+                       Foreground="{ThemeResource SystemFillColorCautionBrush}"
+                       IsTextScaleFactorEnabled="False"
+                       Text="{x:Bind ErrorMessage}"
+                       TextWrapping="Wrap"
+                       Visibility="{x:Bind ErrorMessage, Converter={StaticResource ObjectToVisibilityConverter}}" />
+
+
             <!--  Start Predownload  -->
             <Button x:Name="Button_StartPredownload"
                     Grid.Column="2"

@@ -187,7 +187,7 @@
     <value>ไม่มีสิทธิในการเขียน</value>
   </data>
   <data name="SelectDirectoryPage_OK" xml:space="preserve">
-    <value>OK</value>
+    <value>ตกลง</value>
   </data>
   <data name="SelectDirectoryPage_ChooseAnother" xml:space="preserve">
     <value>เลือกเพิ่มเติม</value>
@@ -319,7 +319,7 @@
     <value>ซิงค์จาก Miyoushe (ทดลอง)</value>
   </data>
   <data name="GachaLogPage_SyncFromMiyousheAll" xml:space="preserve">
-    <value>Sync All from Miyoushe (Experimental)</value>
+    <value>ซิงค์ทั้งหมดจาก Miyoushe (ทดลอง)</value>
   </data>
   <data name="GachaLogPage_InputURL" xml:space="preserve">
     <value>ใส่ URL บันทึกการสุ่ม</value>
@@ -2010,7 +2010,7 @@
     <value>ภารกิจรายวัน</value>
   </data>
   <data name="DailyNoteButton_ZZZ_EngagementToday" xml:space="preserve">
-    <value>การมีส่วนร่วมวันนี้</value>
+    <value>กิจกรรมวันนี้</value>
   </data>
   <data name="DailyNoteButton_ZZZ_ScratchCardMania" xml:space="preserve">
     <value>บัตรขูด</value>
@@ -2769,7 +2769,7 @@
     <value>ล้างไฟล์พื้นหลังตัวเรียกใช้</value>
   </data>
   <data name="DailyNoteButton_StarRail_AccumulatedPoints" xml:space="preserve">
-    <value>คะแนนสะสม</value>
+    <value>คะแนนรอบ</value>
   </data>
   <data name="DeadlyAssaultPage_TrialMode" xml:space="preserve">
     <value>โหมดทดลอง</value>
@@ -2908,5 +2908,11 @@
   </data>
   <data name="GryphlineLoginWindow_Hint" xml:space="preserve">
     <value>ลงชื่อเข้าใช้ในหน้าทางการด้านล่าง หน้าต่างจะปิดเองเมื่อเสร็จ รหัสผ่านกรอกในหน้าทางการเท่านั้น Starward เก็บเพียงโทเค็นการลงชื่อเข้าใช้ซึ่งเข้ารหัสไว้สำหรับผู้ใช้ Windows นี้</value>
+  </data>
+  <data name="InstallGameDialog_FailedToAcquireDownloadResources" xml:space="preserve">
+    <value>ดาวน์โหลดทรัพยากรล้มเหลว</value>
+  </data>
+  <data name="InstallGameDialog_GameResourcesDoNotExist" xml:space="preserve">
+    <value>ไม่มีทรัพยากรเกม</value>
   </data>
 </root>

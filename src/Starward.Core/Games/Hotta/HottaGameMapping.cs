@@ -60,6 +60,12 @@ public static class HottaGameMapping
 
 
     /// <summary>
+    /// 官方外壳的进程名，不带 .exe
+    /// </summary>
+    public const string ShellProcessNameWithoutExtension = "NTETWGame";
+
+
+    /// <summary>
     /// <c>[VERSION] Version=1.0.8.0727</c>，本机与官方公布的版本文件都是这个写法
     /// </summary>
     private static readonly Regex VersionRegex = new(@"(?m)^[ \t]*Version[ \t]*=[ \t]*(.+)$", RegexOptions.Compiled);
@@ -181,6 +187,8 @@ public static class HottaGameMapping
                 ProcessName = "HTGame.exe",
                 // 要先在外壳里登录，游戏进程可能几分钟后才出现
                 ProcessStartTimeout = TimeSpan.FromMinutes(10),
+                // 外壳开着就表示玩家还没按开始（2026-12-22 在外壳里停了 20 分钟，游玩时间整段没记到）
+                LauncherProcessName = ShellProcessNameWithoutExtension,
                 ScreenshotPaths =
                 [
                     Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyPictures), "NevernessToEverness"),

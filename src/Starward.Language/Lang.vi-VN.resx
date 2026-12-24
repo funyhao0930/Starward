@@ -1489,7 +1489,7 @@ Bạn có chấp nhận rủi ro và tiếp tục?</value>
     <value>Nhấn để khởi động lại</value>
   </data>
   <data name="InstallGameDialog_DesktopShortcut" xml:space="preserve">
-    <value>Desktop Shortcut</value>
+    <value>Lối tắt màn hình</value>
   </data>
   <data name="InstallGameDialog_Installed" xml:space="preserve">
     <value>Đã cài đặt?</value>
@@ -2008,7 +2008,7 @@ Bạn có chấp nhận rủi ro và tiếp tục?</value>
     <value>Nhiệm Vụ Ngày</value>
   </data>
   <data name="DailyNoteButton_ZZZ_EngagementToday" xml:space="preserve">
-    <value>Năng Động Hôm Nay</value>
+    <value>Hoạt Động Hôm Nay</value>
   </data>
   <data name="DailyNoteButton_ZZZ_ScratchCardMania" xml:space="preserve">
     <value>Thẻ Cào</value>
@@ -2508,7 +2508,7 @@ Bạn có chấp nhận rủi ro và tiếp tục?</value>
     <value>Người Chơi Đơn</value>
   </data>
   <data name="StygianOnslaughtPage_CoOp" xml:space="preserve">
-    <value>Co-Op</value>
+    <value>Chơi Đồng Đội</value>
   </data>
   <data name="StygianOnslaughtPage_BattleTime" xml:space="preserve">
     <value>Thời gian khiêu chiến</value>
@@ -2772,7 +2772,7 @@ Bạn có chấp nhận rủi ro và tiếp tục?</value>
     <value>Dọn dẹp tệp nền trình khởi chạy</value>
   </data>
   <data name="DailyNoteButton_StarRail_AccumulatedPoints" xml:space="preserve">
-    <value>Điểm tích lũy</value>
+    <value>Điểm định kỳ</value>
   </data>
   <data name="DeadlyAssaultPage_TrialMode" xml:space="preserve">
     <value>Chế độ thử nghiệm</value>
@@ -2911,5 +2911,11 @@ Bạn có chấp nhận rủi ro và tiếp tục?</value>
   </data>
   <data name="GryphlineLoginWindow_Hint" xml:space="preserve">
     <value>Đăng nhập trên trang chính thức bên dưới, cửa sổ sẽ tự đóng khi xong. Mật khẩu chỉ nhập trên trang chính thức; Starward chỉ lưu mã đăng nhập, được mã hóa cho người dùng Windows hiện tại.</value>
+  </data>
+  <data name="InstallGameDialog_FailedToAcquireDownloadResources" xml:space="preserve">
+    <value>Nhận tài nguyên tải xuống thất bại</value>
+  </data>
+  <data name="InstallGameDialog_GameResourcesDoNotExist" xml:space="preserve">
+    <value>Tài nguyên game không tồn tại</value>
   </data>
 </root>

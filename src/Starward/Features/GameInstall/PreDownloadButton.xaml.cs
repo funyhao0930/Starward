@@ -183,6 +183,9 @@ public sealed partial class PreDownloadButton : UserControl
         long finish = task.Progress_DownloadFinishBytes;
         ProgressPercentText = $"{(double)finish / total:P1}";
         DownloadBytesText = ToBytesText(finish, total);
+        ErrorMessage = State is GameInstallState.Error
+                       ? string.IsNullOrWhiteSpace(task.ErrorMessage) ? Lang.DownloadGamePage_UnknownError : task.ErrorMessage
+                       : null;
         if (State is GameInstallState.Paused or GameInstallState.Queueing or GameInstallState.Error)
         {
             DownloadSpeedText = "- KB/s";
@@ -192,13 +195,11 @@ public sealed partial class PreDownloadButton : UserControl
         {
             DownloadSpeedText = ToSpeedText(task.NetworkDownloadSpeed);
             RemainTimeText = ToRemainTimeText(task.RemainTimeSeconds);
-            ErrorMessage = task.ErrorMessage;
         }
         else
         {
             DownloadSpeedText = null;
             RemainTimeText = null;
-            ErrorMessage = null;
         }
         UpdateButtonState();
     }

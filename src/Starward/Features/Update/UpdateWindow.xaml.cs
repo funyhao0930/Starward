@@ -140,6 +140,8 @@ public sealed partial class UpdateWindow : WindowEx
     {
         _timer.Stop();
         _timer.Tick -= _timer_Tick;
+        // 安装版在这个窗口里下载，不取消的话关了窗口还会继续，下载完突然弹出安装程序并结束应用
+        _updateCts?.Cancel();
         _updateService.StopUpdate();
         WeakReferenceMessenger.Default.UnregisterAll(this);
         this.Closed -= UpdateWindow_Closed;
@@ -283,21 +285,34 @@ public sealed partial class UpdateWindow : WindowEx
         }
         catch (OperationCanceledException)
         {
-            Button_UpdateNow.IsEnabled = true;
-            Button_RemindLatter.IsEnabled = true;
+            ResetUpdateState();
         }
         catch (Win32Exception ex) when (ex.NativeErrorCode == 1223)
         {
             ErrorMessage = Lang.GachaLogPage_OperationCanceled;
-            Button_UpdateNow.IsEnabled = true;
-            Button_RemindLatter.IsEnabled = true;
+            ResetUpdateState();
         }
         catch (Exception ex)
         {
             _logger.LogError(ex, "Update now");
-            Button_UpdateNow.IsEnabled = true;
-            Button_RemindLatter.IsEnabled = true;
+            ErrorMessage = ex.Message;
+            ResetUpdateState();
         }
+    }
+
+
+
+
+    /// <summary>
+    /// 更新没有完成，恢复成可以再按一次的状态
+    /// </summary>
+    private void ResetUpdateState()
+    {
+        IsUpdateNowEnabled = true;
+        IsUpdateRemindLatterEnabled = true;
+        IsProgressTextVisible = false;
+        IsProgressBarVisible = false;
+        ProgressBar_Update.IsIndeterminate = false;
     }
 
 

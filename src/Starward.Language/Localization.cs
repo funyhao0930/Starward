@@ -9,6 +9,7 @@ public static class Localization
     {
         ("Deutsch (de-DE)", "de-DE"),
         ("English (en-US)", "en-US"),
+        ("Español (es-ES)", "es-ES"),
         ("Italiano (it-IT)", "it-IT"),
         ("日本語 (ja-JP)", "ja-JP"),
         ("한국어 (ko-KR)", "ko-KR"),

@@ -7,7 +7,9 @@ using System.ComponentModel;
 using System.Data;
 using System.Diagnostics;
 using System.IO;
+using System.IO.Hashing;
 using System.Linq;
+using System.Text;
 using System.Threading;
 
 namespace Starward.Features.Database;
@@ -88,7 +90,13 @@ internal static class DatabaseService
 
 
 
-    public static void AutoBackupToAppDataLocal()
+    /// <summary>
+    /// 每 7 天自动备份一次，只保留最近一份。
+    /// <para/>
+    /// 放在 Roaming 而不是 Local：卸载时没勾选保留缓存，会删掉整个 Local\Starward，备份也跟着没了。
+    /// 文件名带数据文件夹的哈希，多个 Starward（安装版、免安装版）各备份各的，不会互相挡掉或删掉。
+    /// </summary>
+    public static void AutoBackupToAppData()
     {
         try
         {
@@ -96,36 +104,50 @@ internal static class DatabaseService
             return;
 #endif
 #pragma warning disable CS0162 // 检测到无法访问的代码
-            string folder = Path.Join(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), @"Starward\DatabaseBackup");
+            string folder = Path.Join(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), @"Starward\DatabaseBackup");
+            AutoBackup(folder, _databasePath, TimeSpan.FromDays(7));
 #pragma warning restore CS0162 // 检测到无法访问的代码
-            Directory.CreateDirectory(folder);
-            string file = Path.Combine(folder, $"StarwardDatabase_AutoBackup_{DateTime.Now:yyyyMMdd_HHmmss}.db");
-            string archive = Path.ChangeExtension(file, ".7z");
-            string archive_tmp = archive + "_tmp";
-            string[] files = Directory.GetFiles(folder, "StarwardDatabase_AutoBackup_*.7z");
-            if (files.Length == 0)
-            {
-                BackupDatabase(file);
-                new SharpSevenZipCompressor().CompressFiles(archive_tmp, file);
-                File.Move(archive_tmp, archive, true);
-                File.Delete(file);
-            }
-            else
-            {
-                string last = files.OrderByDescending(File.GetLastWriteTime).First();
-                if (DateTime.Now - File.GetLastWriteTime(last) > TimeSpan.FromDays(7))
-                {
-                    BackupDatabase(file);
-                    new SharpSevenZipCompressor().CompressFiles(archive_tmp, file);
-                    File.Move(archive_tmp, archive, true);
-                    File.Delete(file);
-                    File.Delete(last);
-                }
-            }
         }
         catch (Exception ex)
         {
             Debug.WriteLine(ex);
+        }
+    }
+
+
+
+    private static void AutoBackup(string folder, string databasePath, TimeSpan interval)
+    {
+        Directory.CreateDirectory(folder);
+        string hash = Convert.ToHexStringLower(XxHash3.Hash(Encoding.UTF8.GetBytes(databasePath.ToUpperInvariant())));
+        string prefix = $"StarwardDatabase_AutoBackup_{hash}_";
+        // 先清掉上次中断留下的半成品，放在最后的话，每次都失败就每次多留一份完整的数据库
+        foreach (string item in Directory.GetFiles(folder, $"{prefix}*").Where(x => !x.EndsWith(".7z", StringComparison.OrdinalIgnoreCase)))
+        {
+            try
+            {
+                File.Delete(item);
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine(ex);
+            }
+        }
+        string? last = Directory.GetFiles(folder, $"{prefix}*.7z").OrderByDescending(File.GetLastWriteTime).FirstOrDefault();
+        if (last is not null && DateTime.Now - File.GetLastWriteTime(last) <= interval)
+        {
+            return;
+        }
+        string file = Path.Combine(folder, $"{prefix}{DateTime.Now:yyyyMMdd_HHmmss}.db");
+        string archive = Path.ChangeExtension(file, ".7z");
+        string archive_tmp = archive + ".tmp";
+        BackupDatabase(file);
+        new SharpSevenZipCompressor().CompressFiles(archive_tmp, file);
+        File.Move(archive_tmp, archive, true);
+        File.Delete(file);
+        if (last is not null)
+        {
+            File.Delete(last);
         }
     }
 

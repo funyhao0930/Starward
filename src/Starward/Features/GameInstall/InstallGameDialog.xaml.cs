@@ -139,7 +139,9 @@ public sealed partial class InstallGameDialog : ContentDialog
             _vendorSize = await provider.GetInstallSizeAsync(CurrentGameKey);
             if (_vendorSize is null)
             {
+                // 连不上网时各家也是返回 null，分不出是不是真的没有
                 _logger.LogWarning("Package size of ({key}) is not available.", CurrentGameKey);
+                SetResourceError(Lang.InstallGameDialog_FailedToAcquireDownloadResources);
                 return;
             }
             _vendorTiers = await provider.GetResourceTiersAsync(CurrentGameKey);
@@ -153,6 +155,7 @@ public sealed partial class InstallGameDialog : ContentDialog
         catch (Exception ex)
         {
             _logger.LogError(ex, "Get vendor game package ({key}).", CurrentGameKey);
+            SetResourceError(Lang.InstallGameDialog_FailedToAcquireDownloadResources);
         }
     }
 
@@ -262,7 +265,7 @@ public sealed partial class InstallGameDialog : ContentDialog
             if (config is null)
             {
                 _logger.LogWarning("GameConfig of ({GameBiz}) is null.", RequiredGameId.GameBiz);
-                this.Hide();
+                SetResourceError(Lang.InstallGameDialog_GameResourcesDoNotExist);
                 return;
             }
             if (!string.IsNullOrWhiteSpace(config.AudioPackageScanDir))
@@ -275,7 +278,7 @@ public sealed partial class InstallGameDialog : ContentDialog
             {
                 StackPanel_HardLink.Visibility = Visibility.Visible;
             }
-            if (config.DefaultDownloadMode is DownloadMode.DOWNLOAD_MODE_CHUNK)
+            if (config.DefaultDownloadMode is DownloadMode.DOWNLOAD_MODE_CHUNK or DownloadMode.DOWNLOAD_MODE_LDIFF)
             {
                 var branch = await _hoYoPlayService.GetGameBranchAsync(RequiredGameId);
                 if (branch is not null)
@@ -285,7 +288,14 @@ public sealed partial class InstallGameDialog : ContentDialog
             }
             if (_gameSophonChunkBuild is null)
             {
-                _gamePackage = await _hoYoPlayService.GetGamePackageAsync(RequiredGameId);
+                GamePackage? package = await _hoYoPlayService.GetGamePackageAsync(RequiredGameId);
+                if (package?.Main.Major is null)
+                {
+                    _logger.LogWarning("Install resources of ({GameBiz}) do not exist.", RequiredGameId.GameBiz);
+                    SetResourceError(Lang.InstallGameDialog_GameResourcesDoNotExist);
+                    return;
+                }
+                _gamePackage = package;
             }
             ComputePackageSize();
             CheckCanStartInstallation();
@@ -293,6 +303,7 @@ public sealed partial class InstallGameDialog : ContentDialog
         catch (Exception ex)
         {
             _logger.LogError(ex, "Get game package.");
+            SetResourceError(Lang.InstallGameDialog_FailedToAcquireDownloadResources);
         }
     }
 
@@ -428,13 +439,27 @@ public sealed partial class InstallGameDialog : ContentDialog
 
 
 
+    /// <summary>
+    /// 拿不到安装资源的原因。<see cref="ErrorMessage"/> 每次更改路径、语音包都会重新计算，要另外记着
+    /// </summary>
+    private string? _resourceErrorMessage;
+
+
+    private void SetResourceError(string message)
+    {
+        _resourceErrorMessage = message;
+        CheckCanStartInstallation();
+    }
+
+
+
     private void CheckCanStartInstallation()
     {
         try
         {
-            ErrorMessage = null;
+            ErrorMessage = _resourceErrorMessage;
             Button_StartInstallation.IsEnabled = false;
-            if (_gamePackage is not null || _gameSophonChunkBuild is not null || _vendorSize is not null)
+            if (_resourceErrorMessage is null && (_gamePackage is not null || _gameSophonChunkBuild is not null || _vendorSize is not null))
             {
                 if (DriveHelper.GetDriveType(InstallationPath) is DriveType.Network && !new Uri(InstallationPath).IsUnc)
                 {
@@ -531,6 +556,7 @@ public sealed partial class InstallGameDialog : ContentDialog
     {
         try
         {
+            ErrorMessage = null;
             if (InstallGameIds.Resolve(CurrentGameKey) is not GameId installGameId)
             {
                 return;
@@ -546,11 +572,15 @@ public sealed partial class InstallGameDialog : ContentDialog
                 }
                 Close();
             }
-
+            else if (task?.State is GameInstallState.Error)
+            {
+                ErrorMessage = string.IsNullOrWhiteSpace(task.ErrorMessage) ? Lang.DownloadGamePage_UnknownError : task.ErrorMessage;
+            }
         }
         catch (Exception ex)
         {
             _logger.LogError(ex, "Start installation.");
+            ErrorMessage = ex.Message;
         }
     }
 

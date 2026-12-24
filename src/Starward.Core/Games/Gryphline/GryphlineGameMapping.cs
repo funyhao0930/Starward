@@ -30,6 +30,13 @@ public static class GryphlineGameMapping
 
 
     /// <summary>
+    /// 真正的启动器进程（不带 .exe）。根目录的 Launcher.exe 只是引导程序，
+    /// 它拉起版本目录（如 1.7.4）里的 Games.exe
+    /// </summary>
+    public const string LauncherProcessNameWithoutExtension = "Games";
+
+
+    /// <summary>
     /// 游戏本体所在的子目录，相对于启动器安装根目录
     /// </summary>
     public const string GameFolderName = @"games\EndField Game";
@@ -80,6 +87,8 @@ public static class GryphlineGameMapping
                 ProcessName = "Endfield.exe",
                 // 经官方启动器时要等玩家在启动器里按开始，游戏进程可能几分钟后才出现
                 ProcessStartTimeout = TimeSpan.FromMinutes(10),
+                // Launcher.exe 只是引导程序，真正的启动器是版本目录里的 Games.exe，它开着就继续等
+                LauncherProcessName = LauncherProcessNameWithoutExtension,
                 // 终末地默认用 DX12，与其他游戏相反，因此需要一个退回 DX11 的开关。
                 // Unity 的写法是 -force-d3d11。
                 DX11LaunchArgument = "-force-d3d11",

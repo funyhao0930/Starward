@@ -358,7 +358,7 @@ internal class PlayTimeRecordService
                     {
                         // 已经有进程在记录该游戏
                         _logger.LogInformation("Game process ({biz}, {gamePid}) has been recorded by process ({playtimePid})", biz, process.Id, instance.ProcessId);
-                        continue;
+                        return process;
                     }
                     if (process.SessionId != Process.GetCurrentProcess().SessionId)
                     {

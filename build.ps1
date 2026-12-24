@@ -9,8 +9,10 @@ $ErrorActionPreference = "Stop";
 $env:Path += ';C:\Program Files\Microsoft Visual Studio\18\Community\MSBuild\Current\Bin\';
 
 dotnet publish src/Starward -c Release -r "win-$Architecture" -o "$Output/app-$Version" -p:Platform=$Architecture -p:Version=$Version;
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE; }
 
 msbuild src/Starward.Launcher "-property:Configuration=Release;Platform=$Architecture;OutDir=$(Resolve-Path "$Output/")";
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE; }
 
 Set-Content "$Output/version.ini" -Value "version=$Version";
 

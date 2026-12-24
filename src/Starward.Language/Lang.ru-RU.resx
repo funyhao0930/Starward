@@ -320,7 +320,7 @@
     <value>Синхронизация с Miyoushe (экспериментальная)</value>
   </data>
   <data name="GachaLogPage_SyncFromMiyousheAll" xml:space="preserve">
-    <value>Синхронизировать все из Miyoushe (экспериментально)</value>
+    <value>Синхронизировать всё из Miyoushe (экспериментально)</value>
   </data>
   <data name="GachaLogPage_InputURL" xml:space="preserve">
     <value>Входной URL-адрес</value>
@@ -2157,22 +2157,6 @@
   </data>
   <data name="WelcomeView_IfStarwardTakesALongTimeToStartItIsRecommendedToDisableSmartAppControlInWindowsSecurity" xml:space="preserve">
     <value>Если Starward запускается слишком долго, рекомендуется отключить функцию Smart App Control в разделе "Безопасность Windows".
-
-
-
-
-
-
-
-
-
-
-
-Инструменты
-
-
-
-ChatGPT может допускать ошибки. Проверьте важную информацию. См. настройки cookie-файлов.
 </value>
   </data>
   <data name="WelcomeView_OpenWindowsSecurity" xml:space="preserve">
@@ -2795,7 +2779,7 @@ ChatGPT может допускать ошибки. Проверьте важн�
     <value>Очистить файлы фона лаунчера</value>
   </data>
   <data name="DailyNoteButton_StarRail_AccumulatedPoints" xml:space="preserve">
-    <value>Накопленные очки</value>
+    <value>Периодические очки</value>
   </data>
   <data name="DeadlyAssaultPage_TrialMode" xml:space="preserve">
     <value>Испытательный режим</value>
@@ -2934,5 +2918,11 @@ ChatGPT может допускать ошибки. Проверьте важн�
   </data>
   <data name="GryphlineLoginWindow_Hint" xml:space="preserve">
     <value>Войдите на официальной странице ниже — после входа окно закроется само. Пароль вводится только на официальной странице; Starward хранит лишь токен входа, зашифрованный для текущего пользователя Windows.</value>
+  </data>
+  <data name="InstallGameDialog_FailedToAcquireDownloadResources" xml:space="preserve">
+    <value>Не удалось скачать ресурсы</value>
+  </data>
+  <data name="InstallGameDialog_GameResourcesDoNotExist" xml:space="preserve">
+    <value>Ресурсы игры отсутствуют</value>
   </data>
 </root>

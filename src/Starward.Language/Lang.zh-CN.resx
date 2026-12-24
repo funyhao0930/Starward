@@ -2987,4 +2987,10 @@
   <data name="ZZZGachaService_OfficialGachaStatsResult" xml:space="preserve">
     <value>从官方调频统计获取 {0} 条 S 级记录，本地记录开始前的抽数已补进统计</value>
   </data>
+  <data name="InstallGameDialog_FailedToAcquireDownloadResources" xml:space="preserve">
+    <value>获取下载资源失败</value>
+  </data>
+  <data name="InstallGameDialog_GameResourcesDoNotExist" xml:space="preserve">
+    <value>游戏资源不存在</value>
+  </data>
 </root>

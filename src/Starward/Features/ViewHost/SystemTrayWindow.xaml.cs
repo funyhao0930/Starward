@@ -126,6 +126,16 @@ public sealed partial class SystemTrayWindow : WindowEx
     }
 
 
+    /// <summary>
+    /// 正在退出，图标先拿掉，窗口留着
+    /// </summary>
+    public void RemoveTrayIcon()
+    {
+        Hide();
+        trayIcon?.Dispose();
+    }
+
+
     private void WindowEx_Closed(object sender, WindowEventArgs args)
     {
         trayIcon?.Dispose();

@@ -76,7 +76,7 @@ public sealed partial class FileManageSetting : PageBase
                 AppConfig.SaveConfiguration();
                 AppInstance.GetCurrent().UnregisterKey();
                 Process.Start(AppConfig.StarwardExecutePath);
-                App.Current.Exit();
+                App.Current.Exit(skipBackup: true);
             }
         }
         catch (Exception ex)
@@ -133,7 +133,7 @@ public sealed partial class FileManageSetting : PageBase
                 AppConfig.DeleteAllSettings();
                 AppInstance.GetCurrent().UnregisterKey();
                 Process.Start(AppConfig.StarwardExecutePath);
-                App.Current.Exit();
+                App.Current.Exit(skipBackup: true);
             }
         }
         catch (Exception ex)

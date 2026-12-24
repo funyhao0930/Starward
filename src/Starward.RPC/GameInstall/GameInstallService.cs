@@ -766,7 +766,7 @@ internal class GameInstallService
     /// 清理文件
     /// </summary>
     /// <param name="context"></param>
-    private void ClearDeprecatedFiles(GameInstallContext context)
+    internal void ClearDeprecatedFiles(GameInstallContext context)
     {
         if (context.Operation is not GameInstallOperation.Predownload)
         {
@@ -775,51 +775,78 @@ internal class GameInstallService
             {
                 foreach (GameInstallCompressedPackage package in item.CompressedPackages ?? [])
                 {
-                    if (File.Exists(package.FullPath))
+                    if (TryDeleteFile(package.FullPath))
                     {
-                        File.Delete(package.FullPath);
                         count++;
                     }
                 }
             }
             foreach (GameDeprecatedFile item in context.DeprecatedFileConfig?.DeprecatedFiles ?? [])
             {
-                string path = Path.Combine(context.InstallPath, item.Name);
-                if (File.Exists(path))
+                if (TryDeleteFile(Path.Combine(context.InstallPath, item.Name)))
                 {
-                    File.Delete(path);
                     count++;
                 }
             }
             if (context.PredownloadVersion is null)
             {
-                foreach (string file in Directory.GetFiles(context.InstallPath, "*_tmp", SearchOption.AllDirectories))
+                // 访问不到的子目录跳过，清理残留不值得让整个任务失败
+                var options = new EnumerationOptions { RecurseSubdirectories = true, IgnoreInaccessible = true, AttributesToSkip = FileAttributes.None };
+                foreach (string pattern in (string[])["*_tmp", "*.hdiff"])
                 {
-                    File.Delete(file);
-                    count++;
+                    foreach (string file in Directory.GetFiles(context.InstallPath, pattern, options))
+                    {
+                        if (TryDeleteFile(file))
+                        {
+                            count++;
+                        }
+                    }
                 }
-                foreach (string file in Directory.GetFiles(context.InstallPath, "*.hdiff", SearchOption.AllDirectories))
-                {
-                    File.Delete(file);
-                    count++;
-                }
-                string chunk = Path.Combine(context.InstallPath, "chunk");
-                if (Directory.Exists(chunk))
-                {
-                    Directory.Delete(chunk, true);
-                }
-                string ldiff = Path.Combine(context.InstallPath, "ldiff");
-                if (Directory.Exists(ldiff))
-                {
-                    Directory.Delete(ldiff, true);
-                }
-                string staging = Path.Combine(context.InstallPath, "staging");
-                if (Directory.Exists(staging))
-                {
-                    Directory.Delete(staging, true);
-                }
+                TryDeleteFolder(Path.Combine(context.InstallPath, "chunk"));
+                TryDeleteFolder(Path.Combine(context.InstallPath, "ldiff"));
+                TryDeleteFolder(Path.Combine(context.InstallPath, "staging"));
             }
             _logger.LogInformation("GameInstallTask ({GameBiz}): Clear deprecated files, count: {count}", context.GameId.GameBiz, count);
+        }
+    }
+
+
+
+    /// <summary>
+    /// 清理时游戏已经更新完了，删不掉（被占用、没有权限）只记警告，不能因此让整个任务变成失败
+    /// </summary>
+    private bool TryDeleteFile(string path)
+    {
+        try
+        {
+            if (File.Exists(path))
+            {
+                File.Delete(path);
+                return true;
+            }
+        }
+        catch (Exception ex)
+        {
+            _logger.LogWarning(ex, "Fail to delete file: {path}", path);
+        }
+        return false;
+    }
+
+
+
+    /// <inheritdoc cref="TryDeleteFile(string)"/>
+    private void TryDeleteFolder(string path)
+    {
+        try
+        {
+            if (Directory.Exists(path))
+            {
+                Directory.Delete(path, true);
+            }
+        }
+        catch (Exception ex)
+        {
+            _logger.LogWarning(ex, "Fail to delete folder: {path}", path);
         }
     }
 

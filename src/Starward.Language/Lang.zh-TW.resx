@@ -1899,7 +1899,7 @@
   <data name="ZZZGachaInfoWindow_ZZZGachaInfoWindowGuide" xml:space="preserve">
     <value>這個工具用於更新《絕區零》抽卡紀錄的物品圖片資料。
 點選左上方的「米遊社」或是「HoYoLAB」並登入，等候擷取資料。如果使用 HoYoLAB 登入，還需要點選「擷取所有語言的資料」。
-擷取資料後，可以選擇任意語言的資料儲存到資料庫或是匯出到資料庫。
+擷取資料後，可以選擇任意語言的資料儲存到資料庫或是匯出到資料夾。
 歡迎將匯出的資料傳送到以下倉庫：</value>
   </data>
   <data name="SettingPage_Toolbox" xml:space="preserve">
@@ -2986,5 +2986,11 @@
   </data>
   <data name="ZZZGachaService_OfficialGachaStatsResult" xml:space="preserve">
     <value>從官方調頻統計取得 {0} 筆 S 級紀錄，本機紀錄開始前的抽數已補進統計</value>
+  </data>
+  <data name="InstallGameDialog_FailedToAcquireDownloadResources" xml:space="preserve">
+    <value>下載資源擷取失敗</value>
+  </data>
+  <data name="InstallGameDialog_GameResourcesDoNotExist" xml:space="preserve">
+    <value>遊戲資源不存在</value>
   </data>
 </root>

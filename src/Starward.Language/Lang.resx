@@ -2011,7 +2011,7 @@ You are welcome to submit the exported data to the following repository:</value>
     <value>Daily Missions</value>
   </data>
   <data name="DailyNoteButton_ZZZ_EngagementToday" xml:space="preserve">
-    <value>Engagement Today</value>
+    <value>Daily Activity</value>
   </data>
   <data name="DailyNoteButton_ZZZ_ScratchCardMania" xml:space="preserve">
     <value>Scratch Card Mania</value>
@@ -2784,7 +2784,7 @@ You are welcome to submit the exported data to the following repository:</value>
     <value>Clean up Launcher Background Files</value>
   </data>
   <data name="DailyNoteButton_StarRail_AccumulatedPoints" xml:space="preserve">
-    <value>Accumulated Points</value>
+    <value>Periodic Points</value>
   </data>
   <data name="DeadlyAssaultPage_TrialMode" xml:space="preserve">
     <value>Trial Mode</value>
@@ -2986,5 +2986,11 @@ You are welcome to submit the exported data to the following repository:</value>
   </data>
   <data name="ZZZGachaService_OfficialGachaStatsResult" xml:space="preserve">
     <value>Got {0} S-Rank records from the official stats tool. Pulls before your local records start are now included in the stats.</value>
+  </data>
+  <data name="InstallGameDialog_FailedToAcquireDownloadResources" xml:space="preserve">
+    <value>Failed to acquire download resources</value>
+  </data>
+  <data name="InstallGameDialog_GameResourcesDoNotExist" xml:space="preserve">
+    <value>Game resources do not exist</value>
   </data>
 </root>

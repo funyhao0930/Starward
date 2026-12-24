@@ -132,6 +132,7 @@ public sealed partial class PreDownloadDialog : ContentDialog
         catch (Exception ex)
         {
             _logger.LogError(ex, "Get vendor predownload package ({key}).", CurrentGameKey);
+            ErrorMessage = Lang.InstallGameDialog_FailedToAcquireDownloadResources;
         }
     }
 
@@ -235,10 +236,17 @@ public sealed partial class PreDownloadDialog : ContentDialog
         catch (Exception ex)
         {
             _logger.LogError(ex, "Get game package.");
+            ErrorMessage = Lang.InstallGameDialog_FailedToAcquireDownloadResources;
         }
     }
 
 
+
+
+    /// <summary>
+    /// 拿不到预下载资源，或是开始预下载失败的原因
+    /// </summary>
+    public string? ErrorMessage { get; set => SetProperty(ref field, value); }
 
 
     [ObservableProperty]
@@ -378,6 +386,7 @@ public sealed partial class PreDownloadDialog : ContentDialog
         catch (Exception ex)
         {
             _logger.LogError(ex, "Compute package size.");
+            ErrorMessage = Lang.InstallGameDialog_FailedToAcquireDownloadResources;
         }
     }
 
@@ -415,6 +424,7 @@ public sealed partial class PreDownloadDialog : ContentDialog
     {
         try
         {
+            ErrorMessage = null;
             GameId? gameId = _vendorReady ? InstallGameIds.Resolve(CurrentGameKey) : CurrentGameId;
             if (gameId is null)
             {
@@ -426,10 +436,15 @@ public sealed partial class PreDownloadDialog : ContentDialog
                 WeakReferenceMessenger.Default.Send(new GameInstallTaskStartedMessage(task));
                 Close();
             }
+            else if (task?.State is GameInstallState.Error)
+            {
+                ErrorMessage = string.IsNullOrWhiteSpace(task.ErrorMessage) ? Lang.DownloadGamePage_UnknownError : task.ErrorMessage;
+            }
         }
         catch (Exception ex)
         {
             _logger.LogError(ex, "Start predownload.");
+            ErrorMessage = ex.Message;
         }
     }
 

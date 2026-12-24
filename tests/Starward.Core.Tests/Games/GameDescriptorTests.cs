@@ -1,5 +1,10 @@
 using Starward.Core.Games;
+using Starward.Core.Games.Gryphline;
+using Starward.Core.Games.HappyElements;
 using Starward.Core.Games.HoYo;
+using Starward.Core.Games.Hotta;
+using Starward.Core.Games.Kuro;
+using Starward.Core.Games.Manjuu;
 using Xunit;
 
 namespace Starward.Core.Tests.Games;
@@ -48,6 +53,33 @@ public class GameDescriptorTests
 
         Assert.True(descriptor.HasCapability(GameCapability.Launch | GameCapability.Screenshot));
         Assert.False(descriptor.HasCapability(GameCapability.Launch | GameCapability.Gacha));
+    }
+
+
+    /// <summary>
+    /// 要在官方启动器里按开始的游戏，玩家可能在里面停很久。
+    /// 没写启动器的进程名，超过等待时间就放弃，整段游玩时间都记不到（异环 2026-12-22 停了 20 分钟）。
+    /// </summary>
+    [Fact]
+    public void GamesBehindAnOfficialLauncher_NameTheLauncherProcess()
+    {
+        GameDescriptor[] descriptors =
+        [
+            .. GryphlineGameMapping.GetDescriptors(),
+            .. HappyElementsGameMapping.GetDescriptors(),
+            .. HottaGameMapping.GetDescriptors(),
+            .. KuroGameMapping.GetDescriptors(),
+            .. ManjuuGameMapping.GetDescriptors(),
+        ];
+        var launchers = descriptors.Where(x => x.ProcessStartTimeout >= TimeSpan.FromMinutes(10))
+                                   .ToDictionary(x => x.Key.GameId, x => x.LauncherProcessName);
+
+        Assert.Equal(new Dictionary<string, string?>
+        {
+            [GryphlineGameMapping.Endfield] = "Games",
+            [HappyElementsGameMapping.SilverPalace] = "SilverPalaceLauncherGlobal",
+            [HottaGameMapping.NevernessToEverness] = "NTETWGame",
+        }, launchers);
     }
 
 

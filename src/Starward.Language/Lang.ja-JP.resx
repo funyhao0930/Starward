@@ -320,7 +320,7 @@
     <value>米游社から同期（実験）</value>
   </data>
   <data name="GachaLogPage_SyncFromMiyousheAll" xml:space="preserve">
-    <value>Sync All from Miyoushe (Experimental)</value>
+    <value>Miyousheからすべて同期（実験的）</value>
   </data>
   <data name="GachaLogPage_InputURL" xml:space="preserve">
     <value>URLを入力</value>
@@ -1986,7 +1986,7 @@
     <value>予備開拓力</value>
   </data>
   <data name="DailyNoteButton_StarRail_DailyTraining" xml:space="preserve">
-    <value>日常訓練</value>
+    <value>デイリー訓練</value>
   </data>
   <data name="DailyNoteButton_StarRail_EchoOfWar" xml:space="preserve">
     <value>歴戦余韻残り</value>
@@ -2786,7 +2786,7 @@
     <value>ランチャー背景ファイルをクリーンアップ</value>
   </data>
   <data name="DailyNoteButton_StarRail_AccumulatedPoints" xml:space="preserve">
-    <value>累積ポイント</value>
+    <value>周期ポイント</value>
   </data>
   <data name="DeadlyAssaultPage_TrialMode" xml:space="preserve">
     <value>試練モード</value>
@@ -2928,5 +2928,11 @@
   </data>
   <data name="SettingPage_InterfaceAnimation" xml:space="preserve">
     <value>インターフェースのアニメーション</value>
+  </data>
+  <data name="InstallGameDialog_FailedToAcquireDownloadResources" xml:space="preserve">
+    <value>ダウンロードするリソースの取得に失敗しました</value>
+  </data>
+  <data name="InstallGameDialog_GameResourcesDoNotExist" xml:space="preserve">
+    <value>ゲームリソースが存在しません</value>
   </data>
 </root>

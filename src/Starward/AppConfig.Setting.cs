@@ -4,10 +4,12 @@ using Starward.Features.Database;
 using Starward.Features.GameLauncher;
 using Starward.Features.ViewHost;
 using System;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
 using System.Runtime.CompilerServices;
+using System.Threading;
 
 namespace Starward;
 
@@ -692,7 +694,10 @@ public static partial class AppConfig
     #region Setting Method
 
 
-    private static Dictionary<string, string?> _settingCache;
+    /// <summary>
+    /// 后台下载时会有多个线程同时读写设置
+    /// </summary>
+    private static ConcurrentDictionary<string, string?>? _settingCache;
 
 
     private static void InitializeSettingProvider()
@@ -702,7 +707,9 @@ public static partial class AppConfig
             if (_settingCache is null)
             {
                 using var dapper = DatabaseService.CreateConnection();
-                _settingCache = dapper.Query<(string Key, string? Value)>("SELECT Key, Value FROM Setting;").ToDictionary(x => x.Key, x => x.Value);
+                var settings = dapper.Query<(string Key, string? Value)>("SELECT Key, Value FROM Setting;").Select(x => KeyValuePair.Create(x.Key, x.Value));
+                // 两个线程同时初始化时只留先完成的，否则后完成的会盖掉期间写入的值
+                Interlocked.CompareExchange(ref _settingCache, new ConcurrentDictionary<string, string?>(settings), null);
             }
         }
         catch { }
@@ -732,7 +739,8 @@ public static partial class AppConfig
             }
             using var dapper = DatabaseService.CreateConnection();
             value = dapper.QueryFirstOrDefault<string>("SELECT Value FROM Setting WHERE Key=@key LIMIT 1;", new { key });
-            _settingCache[key] = value;
+            // 查数据库期间别的线程可能已经写入新的值，不能盖掉
+            value = _settingCache.GetOrAdd(key, value);
             return ConvertFromString(value, defaultValue);
         }
         catch
@@ -800,7 +808,7 @@ public static partial class AppConfig
 
     public static void ClearCache()
     {
-        _settingCache.Clear();
+        _settingCache?.Clear();
     }
 
 

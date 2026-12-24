@@ -893,26 +893,61 @@ public sealed partial class GameLauncherPage : PageBase
 
 
 
+    /// <summary>
+    /// 启动命令没结束时开始按钮是停用的。经过官方启动器的游戏，为了记录游玩时间会一直等到玩家按开始，
+    /// 启动器留在后台就可能等上几小时，按钮不能跟着停用那么久。
+    /// </summary>
+    private static readonly TimeSpan StartButtonWaitLimit = TimeSpan.FromMinutes(10);
+
+
     [RelayCommand]
     private async Task StartGameAsync()
     {
         try
         {
-            var process = await _gameLauncherService.StartGameAsync(CurrentGameKey);
-            if (process is not null)
+            Task<Process?> start = _gameLauncherService.StartGameAsync(CurrentGameKey);
+            if (await Task.WhenAny(start, Task.Delay(StartButtonWaitLimit)) != start)
             {
-                GameState = GameState.GameIsRunning;
-                GameProcess = process;
-                WeakReferenceMessenger.Default.Send(new GameStartedMessage());
+                // 按钮先恢复，等待留在后台
+                _ = WaitForGameStartedAsync(start);
+                return;
             }
+            OnGameStarted(await start);
         }
-        catch (FileNotFoundException)
+        catch (FileNotFoundException ex)
         {
+            // 游戏本体在、官方启动器却不见了的时候，重新检查版本看不出任何变化，要说清楚缺了什么
+            InAppToast.MainWindow?.Error(ex.Message, ex.FileName);
             CheckGameVersion();
         }
         catch (Exception ex)
         {
             _logger.LogError(ex, "Start game");
+            InAppToast.MainWindow?.Error(ex);
+        }
+    }
+
+
+    private async Task WaitForGameStartedAsync(Task<Process?> start)
+    {
+        try
+        {
+            OnGameStarted(await start);
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Wait for game started");
+        }
+    }
+
+
+    private void OnGameStarted(Process? process)
+    {
+        if (process is not null)
+        {
+            GameState = GameState.GameIsRunning;
+            GameProcess = process;
+            WeakReferenceMessenger.Default.Send(new GameStartedMessage());
         }
     }
 
@@ -945,6 +980,7 @@ public sealed partial class GameLauncherPage : PageBase
         catch (Exception ex)
         {
             _logger.LogError(ex, "Install game {GameBiz}", CurrentGameBiz);
+            InAppToast.MainWindow?.Error(ex);
         }
     }
 
@@ -970,6 +1006,7 @@ public sealed partial class GameLauncherPage : PageBase
         catch (Exception ex)
         {
             _logger.LogError(ex, "Resume download {GameBiz}", CurrentGameBiz);
+            InAppToast.MainWindow?.Error(ex);
         }
     }
 
@@ -1023,6 +1060,12 @@ public sealed partial class GameLauncherPage : PageBase
             {
                 _gameInstallTask.State = GameInstallState.Error;
                 _gameInstallTask.ErrorMessage = ex.Message;
+                // 出错后计时器已经停了，再启动一次才会显示新的错误
+                _dispatchTimer.Start();
+            }
+            else
+            {
+                InAppToast.MainWindow?.Error(ex);
             }
         }
     }
@@ -1064,6 +1107,7 @@ public sealed partial class GameLauncherPage : PageBase
         catch (Exception ex)
         {
             _logger.LogError(ex, "Update game {GameBiz}", CurrentGameBiz);
+            InAppToast.MainWindow?.Error(ex);
         }
     }
 
@@ -1112,6 +1156,7 @@ public sealed partial class GameLauncherPage : PageBase
         catch (Exception ex)
         {
             _logger.LogError(ex, "Change game install task state {GameBiz}", CurrentGameBiz);
+            InAppToast.MainWindow?.Error(ex);
         }
     }
 

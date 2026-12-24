@@ -217,17 +217,14 @@ public sealed partial class ShiyuDefensePage : PageBase
     }
 
 
-    public string GetFourthLayerChallengeTime(ShiyuDefenseInfoV2 info)
+    public string GetFourthLayerChallengeTime(ShiyuDefenseInfoV2? info)
     {
-        if (info is null)
-        {
-            return string.Empty;
-        }
-        var time = info.Brief.ChallengeTime;
+        // 接口可能不返回 Brief 或 FourthLayerDetail
+        var time = info?.Brief?.ChallengeTime ?? DateTime.MinValue;
         if (time == DateTime.MinValue)
         {
-            time = info.FourthLayerDetail.ChallengeTime;
+            time = info?.FourthLayerDetail?.ChallengeTime ?? DateTime.MinValue;
         }
-        return time.ToString("yyyy-MM-dd HH:mm:ss");
+        return time == DateTime.MinValue ? string.Empty : time.ToString("yyyy-MM-dd HH:mm:ss");
     }
 }
